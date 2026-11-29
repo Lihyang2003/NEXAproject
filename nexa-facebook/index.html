@@ -362,7 +362,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sl-fr{position:sticky;top:max(110px,calc(50vh - 34vh));height:68vh;border-radius:24px;overflow:hidden;background:var(--fb-l)}
 .sl-fr figure{position:absolute;inset:0;margin:0;background:var(--bg,#EAF2FF)}
 .sl-fr img{width:100%;height:100%;object-fit:cover}
-.sl-fr figure.ct img,.sl-m.ct img{object-fit:contain;object-position:50% 50%;transform:scale(var(--z,1));transform-origin:50% 50%}
+.sl-fr figure.cut img,.sl-m.cut img{object-fit:contain;object-position:50% 50%;transform:scale(var(--z,1));transform-origin:50% 50%}
+/* the report visual has a white background: multiply lets the frame colour show through instead of a white box */
+.cut.wb img{mix-blend-mode:multiply}
 .sl-hud{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(3,11,50,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
 .sl-hud b{font-size:14.5px}
 .sl-hud span{display:flex;gap:6px}
@@ -405,6 +407,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .pr-g{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1200px}
 .pc3{--rx:0deg;--ry:0deg;position:relative;display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),border-color .4s}
 .pc3:hover{border-color:rgba(255,255,255,.24)}
+.js .pc3.tilt{transition:transform .45s var(--ease),border-color .3s,opacity 1s;transition-delay:0s}
 .pc3.top{background:linear-gradient(170deg,rgba(24,119,242,.28),rgba(24,119,242,.08));border-color:transparent}
 .pc3.top::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),#1877F2,#FF7A21,#FFB067,#4B9BFF,#1877F2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ang 5s linear infinite;pointer-events:none}
 .pc3 .tag{align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:800;letter-spacing:.12em;color:#DCE3F5}
@@ -714,7 +717,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sl{min-height:0;padding:44px 0 8px}
   .sl-m{display:block;position:relative;margin-bottom:24px;aspect-ratio:4/3.2;border-radius:18px;overflow:hidden;background:var(--bg,#EAF2FF)}
   .sl-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .sl-m.ct img{transform:scale(1.1)}
+  .sl-m.cut img{transform:scale(1.1)}
+  .sl-m.cut.wb img{transform:none}
   .fx .sl-m{clip-path:circle(0% at 50% 50%);transition:clip-path 1.3s var(--ease)}
   .fx .sl-m.in{clip-path:circle(75% at 50% 50%)}
   .sl h3{font-size:28px}
@@ -1102,11 +1106,11 @@ ul,ol{margin:0;padding:0;list-style:none}
           <p class="k"><i>02</i>Nội dung</p><h3>Nội dung</h3><p>Bài viết ngắn, có chủ đích bán hàng, đọc tốt trên điện thoại.</p>
           <ul><li><svg class="ic"><use href="#i-check"/></svg>12 đến 15 bài content marketing mỗi tháng, dài 100–300 từ, có thiết kế đi kèm</li><li><svg class="ic"><use href="#i-check"/></svg>Bắt xu hướng; từ gói Nâng cao có tối ưu SEO nội dung và chia sẻ sang Instagram</li><li><svg class="ic"><use href="#i-check"/></svg>10 bài cập nhật mỗi tháng từ nội dung doanh nghiệp cung cấp: tin tức, khuyến mãi, hình ảnh thực tế</li></ul>
           <a class="lk" href="#checklist">Xem chi tiết trong checklist <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="sl" id="sl-3"><figure class="sl-m ct" style="--bg:#E9F1FF;--z:1.5"><img src="assets/fb-specialist.webp" alt="Chuyên viên NEXA cùng các biểu tượng video, hình ảnh, website và tài liệu nội dung" loading="lazy"></figure>
+        <article class="sl" id="sl-3"><figure class="sl-m cut" style="--bg:#E9F1FF;--z:1.04"><img src="assets/fb-specialist.webp" alt="Chuyên viên NEXA cùng các biểu tượng video, hình ảnh, website và tài liệu nội dung" loading="lazy"></figure>
           <p class="k"><i>03</i>Thiết kế</p><h3>Thiết kế và video</h3><p>Hình ảnh đồng bộ nhận diện, video ngắn được Facebook ưu tiên hiển thị.</p>
           <ul><li><svg class="ic"><use href="#i-check"/></svg>6 đến 10 ảnh thiết kế mỗi tháng cho bài viết</li><li><svg class="ic"><use href="#i-check"/></svg>1 ảnh bìa (cover) hoặc banner mỗi tháng, cập nhật theo chương trình</li><li><svg class="ic"><use href="#i-check"/></svg>2 đến 4 video dưới 20 giây mỗi tháng, dựng từ tư liệu có sẵn</li></ul>
           <a class="lk" href="#checklist">Xem chi tiết trong checklist <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="sl" id="sl-4"><figure class="sl-m ct" style="--bg:#E3EEFF;--z:1.12"><img src="assets/fb-report.webp" alt="Chuyên viên NEXA cầm máy tính bảng, bên cạnh là các khối quảng cáo, phủ sóng thị trường và theo dõi khách hàng tiềm năng" loading="lazy"></figure>
+        <article class="sl" id="sl-4"><figure class="sl-m cut wb" style="--bg:#E3EEFF;--z:1"><img src="assets/fb-report.webp" alt="Chuyên viên NEXA cầm máy tính bảng, bên cạnh là các khối quảng cáo, phủ sóng thị trường và theo dõi khách hàng tiềm năng" loading="lazy"></figure>
           <p class="k"><i>04</i>Tối ưu</p><h3>Tối ưu fanpage và báo cáo</h3><p>Fanpage dễ liên hệ và có số liệu để theo dõi mỗi tháng.</p>
           <ul><li><svg class="ic"><use href="#i-check"/></svg>Rà soát fanpage (audit) từ gói Nâng cao: sửa thông tin, nút liên hệ, tin nhắn tự động còn thiếu</li><li><svg class="ic"><use href="#i-check"/></svg>Tối ưu trải nghiệm để khách vào fanpage dễ tìm thông tin và liên hệ</li><li><svg class="ic"><use href="#i-check"/></svg>Báo cáo hằng tháng: bài đã đăng, lượt tiếp cận, lượt tương tác</li></ul>
           <a class="lk" href="#checklist">Xem chi tiết trong checklist <svg class="ic"><use href="#i-arrow"/></svg></a></article>
@@ -1115,8 +1119,8 @@ ul,ol{margin:0;padding:0;list-style:none}
         <div class="sl-fr" id="sl-fr">
           <figure><img src="assets/fb-team-plan.webp" alt=""></figure>
           <figure><img src="assets/fb-team-happy.webp" alt=""></figure>
-          <figure class="ct" style="--bg:#E9F1FF;--z:1.5"><img src="assets/fb-specialist.webp" alt=""></figure>
-          <figure class="ct" style="--bg:#E3EEFF;--z:1.12"><img src="assets/fb-report.webp" alt=""></figure>
+          <figure class="cut" style="--bg:#E9F1FF;--z:1.04"><img src="assets/fb-specialist.webp" alt=""></figure>
+          <figure class="cut wb" style="--bg:#E3EEFF;--z:1"><img src="assets/fb-report.webp" alt=""></figure>
           <div class="sl-hud"><b id="sl-name">Lập lịch và kế hoạch</b><span><i class="on"></i><i></i><i></i><i></i></span></div>
         </div>
       </div>
@@ -1579,8 +1583,10 @@ once(cw,()=>{if(!FX||touched)return;const o={v:cp};gsap.to(o,{v:56,duration:2,ea
 const prices=$$('.price b');
 if(FX)prices.forEach(b=>b.textContent='0đ');
 once($('#pr-g'),()=>prices.forEach((b,i)=>{const to=+b.dataset.v;if(!FX){b.textContent=fmt(to)+'đ';return}const t0=performance.now()+i*120,f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-Math.pow(1-p,3);b.textContent=fmt(Math.round(to*e/1000)*1000)+'đ';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),.25);
-if(HOVER&&FX)$$('.pc3').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.setProperty('--ry',(x*9).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*7).toFixed(2)+'deg')});
-  c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+if(HOVER&&FX)$$('.pc3').forEach(c=>{let tm;
+  c.addEventListener('pointerenter',()=>{clearTimeout(tm);c.classList.add('tilt')});
+  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='perspective(1100px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*9).toFixed(2)+'deg)'});
+  c.addEventListener('pointerleave',()=>{c.style.transform='perspective(1100px) rotateX(0deg) rotateY(0deg)';tm=setTimeout(()=>{c.style.transform='';c.classList.remove('tilt')},480)})});
 
 /* ---------- H · checklist: ticks draw as each row arrives ---------- */
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.5});
