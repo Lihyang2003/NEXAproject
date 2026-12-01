@@ -234,6 +234,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .rp:hover{background:rgba(255,255,255,.26)}
 .rp:active{transform:scale(.94)}
 .rp .ic{width:16px;height:16px}
+.reel{cursor:pointer}
 .rbar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.24);overflow:hidden}
 .rbar i{display:block;height:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
 /* the clip bin: three cards fed in like a strip of film */
@@ -251,6 +252,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .clip.kb.on .th img{transform:scale(1.14);transition:transform 7s linear}
 .th video{opacity:0;transition:opacity .35s}
 .th video.on{opacity:1}
+.th-p{position:absolute;left:50%;top:50%;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(3,11,50,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,255,255,.32);transition:transform .45s var(--ease),background .3s}
+.th-p .ic{width:15px;height:15px;margin-left:2px}
+.clip:hover .th-p{transform:scale(1.12);background:var(--or);box-shadow:none}
 .clip b{display:block;font-size:16.5px;font-weight:800;line-height:1.3}
 .clip .du{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mut-d);font-variant-numeric:tabular-nums}
 .clip .du .ic{width:12px;height:12px;color:var(--or)}
@@ -290,6 +294,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .dur{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:7px;background:rgba(3,11,50,.8);color:#fff;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .dur .ic{width:12px;height:12px}
+.pv .dur{pointer-events:none}
+.pv-pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.pv-pl::before{content:"";position:absolute;inset:0;background:rgba(3,11,50,.12);transition:background .4s}
+.pv-pl:hover::before{background:rgba(3,11,50,.28)}
+.pv-c{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgba(3,11,50,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.4);transition:transform .45s var(--ease),background .3s,box-shadow .3s}
+.pv-c .ic{width:26px;height:26px;margin-left:4px}
+.pv-pl:hover .pv-c{transform:scale(1.08);background:var(--or);box-shadow:none}
+.pv-pl:active .pv-c{transform:scale(.96)}
+.pv-pl:focus-visible{outline:none}.pv-pl:focus-visible .pv-c{box-shadow:0 0 0 3px #fff}
 .g4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;background:none}
 .g4 img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px}
 .pt h3{font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
@@ -450,6 +463,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .lbx-th button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--or)}
 .lbx-th img{width:100%;height:100%;object-fit:cover}
 .lbx-on{overflow:hidden}
+/* video player: the clip cards, the service thumbnails and the monitor open the clip full size, with controls */
+.lbx.vpl{grid-template-rows:auto minmax(0,1fr)}
+.vpl .lbx-h h3{margin-right:auto}
+.vpl-s{display:grid;place-items:center;min-height:0;padding:0 var(--pad) clamp(20px,4vh,44px)}
+.vpl-f{position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.1);transform:scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.vpl.open .vpl-f{transform:none;opacity:1}
+.vpl-f video,.vpl-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 
 /* ================= CLIENTS (I · logo strip runs; colour returns under the pointer) ================= */
 .kh{padding:clamp(80px,10vh,120px) 0}
@@ -753,6 +773,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
   <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.4-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8Z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
 </svg>
 
@@ -873,14 +894,14 @@ ul,ol{margin:0;padding:0;list-style:none}
           <img src="assets/hero-poster.webp" alt="Sảnh đón khách tại sự kiện do NEXA ghi hình" width="1280" height="720">
           <video id="reel-v" muted playsinline loop preload="none" poster="assets/hero-poster.webp" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
           <div class="hud t" aria-hidden="true"><span class="rec"><i></i>REC</span><span class="tc" id="reel-tc">00:00:00:00</span></div>
-          <div class="hud b"><button class="rp" id="reel-p" type="button" aria-label="Phát video"><svg class="ic fill"><use href="#i-tri"/></svg></button><span class="rbar" aria-hidden="true"><i id="reel-bar"></i></span></div>
+          <div class="hud b"><button class="rp" id="reel-p" type="button" aria-label="Phát video"><svg class="ic fill"><use href="#i-tri"/></svg></button><span class="rbar" aria-hidden="true"><i id="reel-bar"></i></span><button class="rp" id="reel-x" type="button" aria-label="Xem video cỡ lớn" aria-haspopup="dialog"><svg class="ic"><use href="#i-full"/></svg></button></div>
         </figure>
       </div>
     </div>
     <ul class="bin" id="bin">
-      <li><a class="clip" href="#dich-vu" data-tab="0" data-clip="0"><span class="clip-in"><span class="th"><img src="assets/p-vef-open.webp" alt="Lễ khai mạc triển lãm trên sân khấu với đèn chiếu sáng" width="2000" height="1333"></span><span class="cl-t"><b>Video sự kiện</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg>1:30</span></span></span></a></li>
-      <li><a class="clip" href="#dich-vu" data-tab="0" data-clip="7"><span class="clip-in"><span class="th"><img src="assets/p-hall.webp" alt="Toàn cảnh khu gian hàng triển lãm trong sảnh lớn" width="2000" height="1333"></span><span class="cl-t"><b>Highlight triển lãm</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg>0:45</span></span></span></a></li>
-      <li><a class="clip kb" href="#dich-vu" data-tab="1"><span class="clip-in"><span class="th"><img src="assets/m-team-table.webp" alt="Đội ngũ doanh nghiệp làm việc cùng nhau quanh bàn" width="736" height="736"></span><span class="cl-t"><b>Video doanh nghiệp</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg>2:00</span></span></span></a></li>
+      <li><a class="clip" href="assets/hero.mp4" data-v="assets/hero.mp4" data-clip="0" aria-haspopup="dialog"><span class="clip-in"><span class="th"><img src="assets/p-vef-open.webp" alt="Lễ khai mạc triển lãm trên sân khấu với đèn chiếu sáng" width="2000" height="1333"><span class="th-p" aria-hidden="true"><svg class="ic fill"><use href="#i-tri"/></svg></span></span><span class="cl-t"><b>Video sự kiện</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></span></span></a></li>
+      <li><a class="clip" href="assets/hero.mp4" data-v="assets/hero.mp4" data-clip="7" aria-haspopup="dialog"><span class="clip-in"><span class="th"><img src="assets/p-hall.webp" alt="Toàn cảnh khu gian hàng triển lãm trong sảnh lớn" width="2000" height="1333"><span class="th-p" aria-hidden="true"><svg class="ic fill"><use href="#i-tri"/></svg></span></span><span class="cl-t"><b>Highlight triển lãm</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></span></span></a></li>
+      <li><a class="clip kb" href="assets/hero.mp4" data-v="assets/hero.mp4" aria-haspopup="dialog"><span class="clip-in"><span class="th"><img src="assets/m-team-table.webp" alt="Đội ngũ doanh nghiệp làm việc cùng nhau quanh bàn" width="736" height="736"><span class="th-p" aria-hidden="true"><svg class="ic fill"><use href="#i-tri"/></svg></span></span><span class="cl-t"><b>Video doanh nghiệp</b><span class="du"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></span></span></a></li>
     </ul>
   </div>
 </section>
@@ -906,15 +927,15 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
     <div class="pnls pre" id="pnls">
       <div class="pnl on" id="pn-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-        <div class="pv"><img src="assets/p-vef-open.webp" alt="Lễ khai mạc triển lãm trên sân khấu" width="2000" height="1333" loading="lazy"><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg>1:30</span></div>
+        <div class="pv"><img src="assets/p-vef-open.webp" alt="Lễ khai mạc triển lãm trên sân khấu" width="2000" height="1333" loading="lazy"><button class="pv-pl" type="button" data-v="assets/hero.mp4" data-vt="Video sự kiện" aria-haspopup="dialog" aria-label="Xem video sự kiện"><span class="pv-c"><svg class="ic fill"><use href="#i-tri"/></svg></span></button><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></div>
         <div class="pt"><h3 style="--i:0">Video sự kiện</h3><p style="--i:1">Quay trọn lễ khai mạc, hội thảo, triển lãm. Bàn giao video highlight và các video phụ cho mạng xã hội.</p><ul class="use" style="--i:2"><li><b>Khai mạc, hội thảo</b><span>Ghi lại diễn biến chính của chương trình</span></li><li><b>Triển lãm, gian hàng</b><span>Quay khách tham quan và sản phẩm trưng bày</span></li><li><b>Truyền thông sau sự kiện</b><span>Video ngắn đăng ngay trên các kênh</span></li></ul><a class="btn" href="#lien-he" style="--i:3">Nhận tư vấn <span class="ar"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></a></div>
       </div>
       <div class="pnl" id="pn-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" aria-hidden="true">
-        <div class="pv"><img src="assets/m-office.webp" alt="Đội ngũ doanh nghiệp cười trong văn phòng" width="1000" height="667" loading="lazy"><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg>2:00</span></div>
+        <div class="pv"><img src="assets/m-office.webp" alt="Đội ngũ doanh nghiệp cười trong văn phòng" width="1000" height="667" loading="lazy"><button class="pv-pl" type="button" data-v="assets/hero.mp4" data-vt="Video doanh nghiệp" aria-haspopup="dialog" aria-label="Xem video doanh nghiệp"><span class="pv-c"><svg class="ic fill"><use href="#i-tri"/></svg></span></button><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></div>
         <div class="pt"><h3 style="--i:0">Video doanh nghiệp</h3><p style="--i:1">Phim giới thiệu công ty, nhà xưởng, đội ngũ, giúp đối tác thấy rõ năng lực của bạn.</p><ul class="use" style="--i:2"><li><b>Hồ sơ năng lực</b><span>Giới thiệu công ty với đối tác, nhà đầu tư</span></li><li><b>Nhà xưởng, văn phòng</b><span>Cho thấy quy mô và cách vận hành</span></li><li><b>Văn hóa, đội ngũ</b><span>Hình ảnh con người của doanh nghiệp</span></li></ul><a class="gh" href="#diem-manh" style="--i:3">Vì sao chọn NEXA <svg class="ic"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="pnl" id="pn-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" aria-hidden="true">
-        <div class="pv"><img src="assets/m-robot.webp" alt="Khách xem robot hình người tại triển lãm công nghệ" width="1098" height="730" loading="lazy"><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg>1:00</span></div>
+        <div class="pv"><img src="assets/m-robot.webp" alt="Khách xem robot hình người tại triển lãm công nghệ" width="1098" height="730" loading="lazy"><button class="pv-pl" type="button" data-v="assets/hero.mp4" data-vt="Video marketing" aria-haspopup="dialog" aria-label="Xem video marketing"><span class="pv-c"><svg class="ic fill"><use href="#i-tri"/></svg></span></button><span class="dur"><svg class="ic fill"><use href="#i-tri"/></svg><span class="vd">0:14</span></span></div>
         <div class="pt"><h3 style="--i:0">Video marketing</h3><p style="--i:1">Video quay studio có MC và đồ họa 3D, giải thích sản phẩm kỹ thuật dễ hiểu hơn.</p><ul class="use" style="--i:2"><li><b>Giới thiệu sản phẩm</b><span>Video quảng cáo cho sản phẩm mới</span></li><li><b>Giải thích công nghệ</b><span>Đồ họa 3D diễn giải công năng</span></li><li><b>Chạy quảng cáo</b><span>Video ngắn cho Facebook, YouTube, TikTok</span></li></ul><a class="gh" href="#diem-manh" style="--i:3">Vì sao chọn NEXA <svg class="ic"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="pnl" id="pn-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" aria-hidden="true">
@@ -1020,6 +1041,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   <div class="lbx-h"><h3 id="lbx-t"></h3><span class="lbx-n" id="lbx-n" aria-live="polite"></span><button class="lbx-x" id="lbx-x" type="button" aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="lbx-s" id="lbx-s"><img id="lbx-i" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><button class="lbx-a pv0" id="lbx-p" type="button" aria-label="Ảnh trước"><svg class="ic"><use href="#i-arrow"/></svg></button><button class="lbx-a nx0" id="lbx-nx" type="button" aria-label="Ảnh sau"><svg class="ic"><use href="#i-arrow"/></svg></button></div>
   <div class="lbx-th" id="lbx-th"></div>
+</div>
+<div class="lbx vpl" id="vpl" role="dialog" aria-modal="true" aria-labelledby="vpl-t" aria-hidden="true">
+  <div class="lbx-h"><h3 id="vpl-t"></h3><button class="lbx-x" id="vpl-x" type="button" aria-label="Đóng video"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="vpl-s" id="vpl-s"><div class="vpl-f" id="vpl-f"></div></div>
 </div>
 
 <!-- ============ CLIENTS · I: logo strip ============ -->
@@ -1242,6 +1267,38 @@ rpb.addEventListener('click',()=>{if(rv.paused){reelHeld=false;reelPlay()}else{r
 if(!RM)new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn&&!reelHeld&&!d.hidden)reelPlay();else if(!heroOn)rv.pause()}).observe(reel);
 d.addEventListener('visibilitychange',()=>{if(d.hidden)rv.pause();else if(heroOn&&!reelHeld&&!RM)reelPlay()});
 
+/* video player: the clip cards, the service thumbnails and the monitor open the clip full size with controls.
+   data-v takes an mp4 path or a YouTube link; swap in the real files and the duration labels update themselves */
+const vpl=$('#vpl'),vpF=$('#vpl-f'),vpT=$('#vpl-t');let vpRet=null,vpReel=false,vpHeld=false;
+const ytId=s=>{const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(s||'');return m&&m[1]};
+const vdFmt=s=>{const t=Math.round(s);return Math.floor(t/60)+':'+pad2(t%60)};
+function vpOpen(src,title,from){
+  vpRet=from||d.activeElement;vpT.textContent=title||'Video';vpF.textContent='';
+  const id=ytId(src);
+  if(id){const fr=d.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';fr.title=title||'Video';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;vpF.appendChild(fr)}
+  else{const v=d.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';const im=from&&from.closest('.clip,.pv,.reel');const pi=im&&$('img',im);if(pi)v.poster=pi.currentSrc||pi.src;v.src=src;vpF.appendChild(v);const p=v.play();p&&p.catch(()=>{})}
+  if(typeof pvv!=='undefined'&&pvv)pvv.pause();
+  vpHeld=reelHeld;vpReel=!rv.paused;reelHeld=true;rv.pause();
+  vpl.classList.add('open');vpl.setAttribute('aria-hidden','false');de.classList.add('lbx-on');lenis&&lenis.stop();setTimeout(()=>$('#vpl-x').focus(),60)}
+function vpClose(){
+  if(!vpl.classList.contains('open'))return;
+  const v=$('video',vpF);v&&v.pause();const fr=$('iframe',vpF);fr&&fr.remove();
+  vpl.classList.remove('open');vpl.setAttribute('aria-hidden','true');de.classList.remove('lbx-on');lenis&&lenis.start();
+  setTimeout(()=>{if(!vpl.classList.contains('open'))vpF.textContent=''},450);
+  reelHeld=vpHeld;if(vpReel&&heroOn&&!d.hidden)reelPlay();
+  vpRet&&vpRet.focus({preventScroll:true})}
+$('#vpl-x').addEventListener('click',vpClose);
+$('#vpl-s').addEventListener('click',e=>{if(e.target.id==='vpl-s')vpClose()});
+vpl.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();vpClose()}
+  else if(e.key==='Tab'){const f=$$('button,video,iframe',vpl);const a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});
+$$('.pv-pl').forEach(b=>b.addEventListener('click',()=>vpOpen(b.dataset.v,b.dataset.vt,b)));
+reel.addEventListener('click',e=>{if(e.target.closest('#reel-p'))return;vpOpen(rv.currentSrc||'assets/hero.mp4','Video sự kiện',$('#reel-x'))});
+addEventListener('load',()=>{const by=new Map();
+  $$('[data-v]').forEach(el=>{const s=el.dataset.v;if(!s||ytId(s))return;by.has(s)?by.get(s).push(el):by.set(s,[el])});
+  by.forEach((els,s)=>{const m=d.createElement('video');m.preload='metadata';m.muted=true;
+    m.addEventListener('loadedmetadata',()=>{if(isFinite(m.duration)&&m.duration>0)els.forEach(el=>{const box=el.closest('.clip,.pv'),l=box&&$('.vd',box);if(l)l.textContent=vdFmt(m.duration)});m.removeAttribute('src');m.load()},{once:true});
+    m.src=s})});
+
 /* clip bin: the three cards feed in like film; the hovered one comes forward and plays (desktop) */
 const clips=$$('.clip');
 let pvv=null;
@@ -1252,7 +1309,7 @@ clips.forEach(c=>{const th=$('.th',c);
     const go=()=>{try{v.currentTime=at}catch(_){}const p=v.play();p&&p.then(()=>{if(v.parentNode===th)v.classList.add('on')}).catch(()=>{})};
     v.readyState>=1?go():v.addEventListener('loadedmetadata',go,{once:true})});
   c.addEventListener('pointerleave',()=>{c.classList.remove('on');if(pvv&&pvv.parentNode===th){pvv.pause();pvv.classList.remove('on');pvv.remove()}});
-  c.addEventListener('click',()=>{const k=+c.dataset.tab;if(!isNaN(k))selTab(k)})});
+  c.addEventListener('click',e=>{if(!c.dataset.v)return;e.preventDefault();vpOpen(c.dataset.v,$('b',c).textContent,c)})});
 if(FX)gsap.from(clips,{x:()=>Math.min(260,innerWidth*.22),autoAlpha:0,duration:1.5,ease:'expo.out',stagger:.13,delay:.55,clearProps:'transform,opacity,visibility'});
 
 /* ---------- B · wall: two rows drift opposite ways; scrolling speeds them up, the pointer stops a row ---------- */
