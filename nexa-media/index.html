@@ -470,6 +470,124 @@ ul,ol{margin:0;padding:0;list-style:none}
 .vpl-f{position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.1);transform:scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .4s}
 .vpl.open .vpl-f{transform:none;opacity:1}
 .vpl-f video,.vpl-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+/* ================= YEAR END (C2 · the stage lights come up; the items tick straight into the estimate) ================= */
+.ye{overflow:hidden;background:radial-gradient(ellipse 70% 55% at 78% 8%,rgba(11,42,120,.9),rgba(11,42,120,0) 70%),var(--ink-2)}
+.ye-top{margin-top:clamp(34px,4.5vh,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,84px);align-items:center}
+.ye-l .lead{margin-top:24px}
+.ye-btns{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.ye-btns .gh{font-family:inherit;cursor:pointer;background:none}
+.ye-stage{position:relative;margin:0;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#02061C;box-shadow:0 60px 100px -50px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.ye-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ye-stage .beam,.ye-stage .haze{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen}
+.ye-stage .beam{top:-34%;width:62%;height:160%;transform-origin:50% 0;background:conic-gradient(from 172deg at 50% 0%,transparent 0deg,rgba(255,206,140,.22) 5deg,rgba(255,236,205,.62) 8deg,rgba(255,206,140,.22) 11deg,transparent 16deg);filter:blur(4px)}
+.ye-stage .beam.l{left:-8%}.ye-stage .beam.r{right:-8%}
+.ye-stage .haze{inset:0;background:radial-gradient(ellipse 50% 34% at 50% 66%,rgba(255,168,90,.2),transparent 70%)}
+.ye-ph{margin-top:clamp(64px,9vh,100px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.ye-act{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:clamp(24px,2.1vw,32px);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(255,255,255,.035))}
+.ye-act::before{content:"";position:absolute;inset:0;z-index:-1;padding:1px;border-radius:inherit;background:radial-gradient(560px circle at var(--x,-999px) var(--y,-999px),rgba(255,186,120,1),rgba(255,122,33,.45) 38%,transparent 68%),linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.ye-act::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(620px circle at var(--x,-999px) var(--y,-999px),rgba(255,122,33,.15),transparent 55%);pointer-events:none}
+.act-lamp{position:absolute;left:14%;right:14%;top:0;height:2px;z-index:1;background:linear-gradient(90deg,transparent,var(--or-2),transparent);transition:opacity 1s var(--ease);pointer-events:none}
+.act-lamp::after{content:"";position:absolute;left:-12%;right:-12%;top:0;height:130px;background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(255,154,82,.2),transparent 72%)}
+.fx .ye-act:not(.lit) .act-lamp{opacity:0}
+.act-h{display:block;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.act-h small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or-2)}
+.act-h h3{margin-top:6px;font-size:clamp(21px,1.75vw,27px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.act-l{flex:1;display:flex;flex-direction:column;margin:4px 0 22px}
+.act-l li{flex:1 1 auto;align-content:center;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.act-l li:last-child{border-bottom:0}
+.act-l:last-child{margin-bottom:0}
+.act-l .yi-ic{width:42px;height:42px}
+.act-l b{display:block;font-size:16px;font-weight:800;line-height:1.35}
+.act-l li div>span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--mut-d)}
+.act-cta{margin-top:auto;padding:22px;border-radius:16px;background:linear-gradient(140deg,rgba(255,122,33,.18),rgba(255,122,33,.04) 70%);border:1px solid rgba(255,154,82,.3)}
+.act-cta b{display:block;font-size:17px;font-weight:800;line-height:1.35}
+.act-cta p{margin-top:8px;font-size:14px;line-height:1.55;color:#D5DDF0}
+.act-cta .btn{margin-top:18px;font-family:inherit;cursor:pointer;border:0}
+.yi-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,154,82,.14);color:var(--or-2);transition:background .3s,color .3s}
+.yi-ic .ic{width:21px;height:21px}
+/* estimate dialog */
+.qd{position:fixed;inset:0;z-index:320;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.qd.open{opacity:1;visibility:visible;transition-delay:0s}
+.qd-bg{position:absolute;inset:0;background:rgba(3,11,50,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.qd-p{position:relative;width:min(780px,100%);max-height:min(920px,calc(100vh - 48px));display:flex;flex-direction:column;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 40px 120px -30px rgba(3,11,50,.6);transform:translateY(26px) scale(.985);transition:transform .55s var(--ease)}
+.qd.open .qd-p{transform:none}
+.qd-h{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:26px 30px 20px;border-bottom:1px solid var(--line)}
+.qd-h small{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.qd-h h3{margin-top:6px;font-size:clamp(24px,2.1vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.qd-h p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--mut)}
+.qd-x{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .3s}
+.qd-x:hover{border-color:var(--ink)}
+.qd-f{display:flex;flex-direction:column;flex:1;min-height:0}
+.qd-f[hidden]{display:none}
+.qd-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 30px 28px}
+.qs{margin:0;padding:24px 0 0;border:0;min-width:0}
+.qs+.qs{margin-top:12px;border-top:1px solid var(--line)}
+.qs legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;font-size:17px;font-weight:800}
+.qs legend i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:14px;font-style:normal}
+.qs legend{margin-bottom:16px}
+.qs legend+*{clear:both;margin-top:0}
+.qg{margin-top:18px}
+.qg>p,.ql{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qc{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qk{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid #D5DDE6;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;transition:border-color .25s,background .25s}
+.qk:hover{border-color:#A9B6CC}
+.qk input{position:absolute;opacity:0;pointer-events:none}
+.qk .bx{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #A9B6CC;display:grid;place-items:center;color:transparent;transition:background .25s,border-color .25s,color .25s}
+.qk .bx .ic{width:13px;height:13px;stroke-width:3}
+.qk.on{border-color:#083B98;background:#EAF1FF}
+.qk.on .bx{background:#083B98;border-color:#083B98;color:#fff}
+.qk:focus-within{outline:2px solid var(--or);outline-offset:2px}
+.qr{margin-top:20px}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #D5DDE6;font-size:14.5px;font-weight:600;transition:background .25s,border-color .25s,color .25s}
+.chip:hover span{border-color:#A9B6CC}
+.chip input:checked+span{background:#083B98;border-color:#083B98;color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.qin{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qfd label{display:block;font-size:14px;font-weight:700}
+.qfd label em{font-style:normal;color:#D93025}
+.qfd input,.qfd textarea{display:block;margin-top:8px;width:100%;height:50px;padding:0 14px;border-radius:10px;border:1.5px solid #D5DDE6;font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:border-color .25s}
+.qfd textarea{height:50px;min-height:50px;padding:12px 14px;line-height:1.5;resize:vertical}
+.qfd input:focus,.qfd textarea:focus{outline:none;border-color:#083B98}
+.qfd.err input{border-color:#D93025}
+.qd-ft{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 30px;border-top:1px solid var(--line);background:#F7F9FD;border-radius:0 0 20px 20px}
+.qd-err{flex-basis:100%;font-size:14px;font-weight:600;color:#C5221F}
+.qd-n{margin-right:auto;font-size:14.5px;font-weight:700;color:var(--mut)}
+.qd-n.has{color:#083B98}
+.qd-ft .btn,.qd-done .btn{font-family:inherit;cursor:pointer;border:0}
+.qd-done{display:grid;justify-items:center;gap:14px;padding:60px 36px 52px;text-align:center}
+.qd-done[hidden]{display:none}
+.qd-ok{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#E7F6EC;color:#1E8E3E}
+.qd-ok .ic{width:30px;height:30px;stroke-width:2.6}
+.qd-done h3{font-size:26px;font-weight:800;letter-spacing:-.02em;outline:none}
+.qd-done p{max-width:440px;font-size:15.5px;line-height:1.6;color:var(--mut)}
+.qd-done .btn{margin-top:10px;padding:0 30px}
+@media (max-width:899px){
+  .ye-top{grid-template-columns:minmax(0,1fr);gap:34px}
+  .ye-btns{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ye-btns .btn{justify-content:space-between}
+  .ye-btns .gh{justify-content:center}
+  .ye-stage{border-radius:14px}
+  .ye-ph{margin-top:56px;grid-template-columns:minmax(0,1fr);gap:14px}
+  .ye-act{padding:22px 20px;border-radius:18px}
+  .act-l li{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0}
+  .act-l .yi-ic{width:40px;height:40px;border-radius:11px}
+  .act-cta{padding:20px 18px}
+  .act-cta .btn{width:100%;justify-content:space-between}
+  .qd{padding:0;place-items:end stretch}
+  .qd-p{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:20px 20px 0 0;transform:translateY(60px)}
+  .qd-h{padding:20px 20px 16px}
+  .qd-h p{font-size:14.5px}
+  .qd-x{width:42px;height:42px}
+  .qd-b{padding:2px 20px 24px}
+  .qc,.qin{grid-template-columns:minmax(0,1fr)}
+  .qd-ft{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-radius:0}
+  .qd-ft .btn{width:100%;justify-content:space-between}
+  .qd-n{width:100%;margin:0}
+  .qd-done{padding:48px 24px calc(40px + env(safe-area-inset-bottom))}
+}
 
 /* ================= CLIENTS (I · logo strip runs; colour returns under the pointer) ================= */
 .kh{padding:clamp(80px,10vh,120px) 0}
@@ -773,6 +891,18 @@ ul,ol{margin:0;padding:0;list-style:none}
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
   <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.4-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8Z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="y-vid" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="y-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="y-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="y-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></symbol>
+  <symbol id="y-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></symbol>
+  <symbol id="y-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v8H5v-8M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></symbol>
+  <symbol id="y-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="y-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.8.2 5 2.2 5 5.8"/></symbol>
+  <symbol id="y-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></symbol>
+  <symbol id="y-booth" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M8 21v-2h8v2"/></symbol>
+  <symbol id="y-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="y-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
 </svg>
@@ -867,6 +997,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <div class="dock-s" id="dock-s">
     <span class="pill" aria-hidden="true"></span>
     <a href="#dich-vu" data-k="0">Dịch vụ</a>
+    <a href="#year-end" data-k="7">Year End</a>
     <a href="#diem-manh" data-k="1">Điểm mạnh</a>
     <a href="#trien-khai" data-k="2">Triển khai</a>
     <a href="#cam-ket" data-k="3">Cam kết</a>
@@ -923,6 +1054,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <button class="tab" type="button" role="tab" id="tab-2" aria-controls="pn-2" aria-selected="false" tabindex="-1">Video marketing</button>
       <button class="tab" type="button" role="tab" id="tab-3" aria-controls="pn-3" aria-selected="false" tabindex="-1">Hình ảnh sự kiện</button>
       <button class="tab" type="button" role="tab" id="tab-4" aria-controls="pn-4" aria-selected="false" tabindex="-1">Hình ảnh sản phẩm</button>
+      <button class="tab" type="button" role="tab" id="tab-5" aria-controls="pn-5" aria-selected="false" tabindex="-1">Year End Party, hội nghị</button>
       <span class="tl" aria-hidden="true"></span>
     </div>
     <div class="pnls pre" id="pnls">
@@ -946,11 +1078,64 @@ ul,ol{margin:0;padding:0;list-style:none}
         <div class="pv"><div class="ba" id="ba"><img class="bf" src="assets/m-uav-model.webp" alt="Ảnh sản phẩm mô hình thiết bị bay, trước và sau chỉnh sửa" width="740" height="555" loading="lazy"><img class="af" src="assets/m-uav-model.webp" alt="" width="740" height="555" loading="lazy"><span class="ba-ln" aria-hidden="true"></span><span class="ba-t l" aria-hidden="true">Trước</span><span class="ba-t r" aria-hidden="true">Sau chỉnh sửa</span><span class="ba-k" id="ba-k" role="slider" tabindex="0" aria-label="Kéo để so sánh ảnh trước và sau chỉnh sửa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg class="ic"><use href="#i-swap"/></svg></span></div></div>
         <div class="pt"><h3 style="--i:0">Hình ảnh sản phẩm</h3><p style="--i:1">Ảnh sản phẩm chụp studio hoặc ngoại cảnh, chỉnh sửa hậu kỳ từng ảnh.</p><ul class="use" style="--i:2"><li><b>Catalog, brochure</b><span>Ảnh rõ nét cho ấn phẩm bán hàng</span></li><li><b>Website, sàn thương mại điện tử</b><span>Ảnh sản phẩm đồng bộ mọi kênh</span></li><li><b>Hồ sơ năng lực</b><span>Bộ ảnh sản phẩm chuyên nghiệp</span></li></ul><a class="gh" href="#diem-manh" style="--i:3">Vì sao chọn NEXA <svg class="ic"><use href="#i-arrow"/></svg></a></div>
       </div>
+      <div class="pnl" id="pn-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" aria-hidden="true">
+        <div class="pv"><img src="assets/p-gala.webp" alt="Đêm tiệc trong hội trường lớn, sân khấu và màn hình LED phía cuối" width="2000" height="1333" loading="lazy"></div>
+        <div class="pt"><h3 style="--i:0">Year End Party, hội nghị khách hàng</h3><p style="--i:1">Setup media trọn gói: video tổng kết, slide, kịch bản MC, mini game, quay chụp và bàn giao file truyền thông.</p><ul class="use" style="--i:2"><li><b>Year End Party</b><span>Tiệc tổng kết cuối năm của doanh nghiệp</span></li><li><b>Hội nghị khách hàng</b><span>Tri ân và giới thiệu định hướng với đối tác</span></li><li><b>Họp tổng kết, kick-off</b><span>Chương trình nội bộ đầu năm, cuối năm</span></li></ul><a class="gh" href="#year-end" style="--i:3">Xem chi tiết setup media <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ STRENGTHS · D: viewfinder; the focus box hunts, snaps sharp, the points follow ============ -->
+<!-- ============ YEAR END · C2: the house lights come up and two follow-spots swing onto the stage; the three acts light in turn, a spotlight follows the pointer ============ -->
+<section class="dk sec ye" id="year-end" aria-labelledby="h-ye">
+  <div class="wrap">
+    <p class="lbl" data-f>Year End Party, hội nghị khách hàng</p>
+    <div class="ye-top">
+      <div class="ye-l">
+        <h2 class="h2 sp" id="h-ye">Setup media trọn gói cho đêm tiệc và hội nghị của bạn</h2>
+        <p class="lead" data-f style="--d:200ms">Từ video tổng kết, slide tầm nhìn, kịch bản MC đến mini game, quay chụp và file bàn giao. NEXA lo toàn bộ phần media để lãnh đạo chỉ cần tập trung vào thông điệp.</p>
+        <div class="ye-btns" data-f style="--d:300ms"><a class="btn" href="#lien-he">Nhận tư vấn <span class="ar"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></a><button class="gh" type="button" data-q-open aria-haspopup="dialog">Nhận dự toán chi phí</button></div>
+      </div>
+      <figure class="ye-stage" id="ye-stage"><img src="assets/ye-stage.webp" alt="Sân khấu Year End Party với màn hình LED và ánh sáng" width="1800" height="1201" loading="lazy"><span class="beam l" aria-hidden="true"></span><span class="beam r" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span></figure>
+    </div>
+    <div class="ye-ph" id="ye-ph">
+      <article class="ye-act" data-f style="--d:0ms">
+        <span class="act-lamp" aria-hidden="true"></span>
+        <header class="act-h"><div><small>Trước sự kiện</small><h3>Chuẩn bị nội dung</h3></div></header>
+        <ul class="act-l">
+          <li data-f style="--d:60ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-vid"/></svg></span><div><b>Video trình chiếu tổng kết năm</b><span>Nêu bật những hoạt động doanh nghiệp đã thực hiện trong năm.</span></div></li>
+          <li data-f style="--d:120ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-slide"/></svg></span><div><b>Slide thuyết trình cho lãnh đạo</b><span>Thể hiện tầm nhìn chiến lược của năm tiếp theo.</span></div></li>
+          <li data-f style="--d:180ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-mic"/></svg></span><div><b>Kịch bản MC chuyên nghiệp</b><span>Dẫn dắt toàn chương trình đúng nhịp, đúng tinh thần.</span></div></li>
+          <li data-f style="--d:240ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-award"/></svg></span><div><b>Video vinh danh cá nhân, tập thể</b><span>Tôn vinh người và nhóm xuất sắc ngay trên sân khấu.</span></div></li>
+          <li data-f style="--d:300ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-img"/></svg></span><div><b>Key visual, phông sân khấu, màn hình LED</b><span>Hình ảnh chương trình đồng bộ, đúng nhận diện doanh nghiệp.</span></div></li>
+        </ul>
+      </article>
+      <article class="ye-act" data-f style="--d:120ms">
+        <span class="act-lamp" aria-hidden="true"></span>
+        <header class="act-h"><div><small>Trong sự kiện</small><h3>Khuấy động và ghi lại</h3></div></header>
+        <ul class="act-l">
+          <li data-f style="--d:180ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-gift"/></svg></span><div><b>Mini game khuấy động hội trường</b><span>Trò chơi gắn kết, tạo không khí sôi nổi cho cả hội trường.</span></div></li>
+          <li data-f style="--d:240ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-cam"/></svg></span><div><b>Quay video, chụp khoảnh khắc</b><span>Ghi lại những khoảnh khắc đáng nhớ của chương trình.</span></div></li>
+          <li data-f style="--d:300ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-ppl"/></svg></span><div><b>Chụp ảnh cán bộ nhân viên</b><span>Ảnh cá nhân và tập thể, dùng cho nội bộ và truyền thông.</span></div></li>
+          <li data-f style="--d:360ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-live"/></svg></span><div><b>Livestream cho chi nhánh, đối tác</b><span>Người không đến được vẫn theo dõi trực tiếp chương trình.</span></div></li>
+          <li data-f style="--d:420ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-booth"/></svg></span><div><b>Photobooth, backdrop check-in</b><span>Khách chụp ảnh và chia sẻ lên mạng xã hội ngay tại chỗ.</span></div></li>
+        </ul>
+      </article>
+      <article class="ye-act" data-f style="--d:240ms">
+        <span class="act-lamp" aria-hidden="true"></span>
+        <header class="act-h"><div><small>Sau sự kiện</small><h3>Bàn giao và lan tỏa</h3></div></header>
+        <ul class="act-l">
+          <li data-f style="--d:300ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-dl"/></svg></span><div><b>Bàn giao file video dựng cho truyền thông số</b><span>Đúng định dạng để đăng trên các nền tảng digital.</span></div></li>
+          <li data-f style="--d:360ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-bolt"/></svg></span><div><b>Video recap highlight dựng nhanh</b><span>Chiếu cuối chương trình hoặc đăng ngay trong đêm.</span></div></li>
+          <li data-f style="--d:420ms"><span class="yi-ic" aria-hidden="true"><svg class="ic"><use href="#y-img"/></svg></span><div><b>Bộ ảnh chọn lọc chia sẻ nội bộ</b><span>Ảnh đã chỉnh sửa, gửi đến cán bộ nhân viên và khách mời.</span></div></li>
+        </ul>
+        <div class="act-cta" data-f style="--d:420ms"><b>Chọn hạng mục cần setup và nhận dự toán</b><p>Tích chọn hạng mục trước, trong, sau sự kiện, cho NEXA biết quy mô, địa điểm, thời điểm. NEXA gửi dự toán phù hợp.</p><button class="btn" type="button" data-q-open aria-haspopup="dialog">Nhận dự toán chi phí <span class="ar"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="lt sec" id="diem-manh" aria-labelledby="h-dm">
   <div class="wrap">
     <p class="lbl" data-f>Điểm mạnh của NEXA</p>
@@ -1045,6 +1230,39 @@ ul,ol{margin:0;padding:0;list-style:none}
 <div class="lbx vpl" id="vpl" role="dialog" aria-modal="true" aria-labelledby="vpl-t" aria-hidden="true">
   <div class="lbx-h"><h3 id="vpl-t"></h3><button class="lbx-x" id="vpl-x" type="button" aria-label="Đóng video"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="vpl-s" id="vpl-s"><div class="vpl-f" id="vpl-f"></div></div>
+</div>
+<div class="qd" id="qd" role="dialog" aria-modal="true" aria-labelledby="qd-t" aria-hidden="true">
+  <div class="qd-bg" data-q-close></div>
+  <div class="qd-p">
+    <div class="qd-h"><div><small>Year End Party, hội nghị khách hàng</small><h3 id="qd-t">Nhận dự toán chi phí</h3><p>Chọn hạng mục và cho NEXA biết thông tin chương trình để dự toán sát nhất.</p></div><button class="qd-x" type="button" data-q-close aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <form class="qd-f" id="qd-f" novalidate>
+      <div class="qd-b" data-lenis-prevent>
+        <fieldset class="qs"><legend><i>1</i>Hạng mục cần setup media</legend>
+          <div class="qg"><p>Trước sự kiện</p><div class="qc"><label class="qk"><input type="checkbox" name="hm" value="p1"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Video trình chiếu tổng kết năm</span></label><label class="qk"><input type="checkbox" name="hm" value="p2"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Slide thuyết trình tầm nhìn cho lãnh đạo</span></label><label class="qk"><input type="checkbox" name="hm" value="p3"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Kịch bản MC chuyên nghiệp</span></label><label class="qk"><input type="checkbox" name="hm" value="p4"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Video vinh danh cá nhân, tập thể</span></label><label class="qk"><input type="checkbox" name="hm" value="p5"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Key visual, phông sân khấu, màn hình LED</span></label></div></div>
+          <div class="qg"><p>Trong sự kiện</p><div class="qc"><label class="qk"><input type="checkbox" name="hm" value="i1"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Mini game khuấy động hội trường</span></label><label class="qk"><input type="checkbox" name="hm" value="i2"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Quay video chương trình</span></label><label class="qk"><input type="checkbox" name="hm" value="i3"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Chụp ảnh khoảnh khắc</span></label><label class="qk"><input type="checkbox" name="hm" value="i4"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Chụp ảnh cán bộ nhân viên</span></label><label class="qk"><input type="checkbox" name="hm" value="i5"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Livestream cho chi nhánh, đối tác</span></label><label class="qk"><input type="checkbox" name="hm" value="i6"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Photobooth, backdrop check-in</span></label></div></div>
+          <div class="qg"><p>Sau sự kiện</p><div class="qc"><label class="qk"><input type="checkbox" name="hm" value="a1"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Bàn giao file video dựng cho truyền thông số</span></label><label class="qk"><input type="checkbox" name="hm" value="a2"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Video recap highlight dựng nhanh</span></label><label class="qk"><input type="checkbox" name="hm" value="a3"><span class="bx" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span>Bộ ảnh chọn lọc chia sẻ nội bộ</span></label></div></div>
+        </fieldset>
+        <fieldset class="qs"><legend><i>2</i>Thông tin chương trình</legend>
+          <div class="qr"><p class="ql" id="q-type-l">Loại chương trình</p><div class="chips" role="radiogroup" aria-labelledby="q-type-l"><label class="chip"><input type="radio" name="q-type" value="Year End Party"><span>Year End Party</span></label><label class="chip"><input type="radio" name="q-type" value="Hội nghị khách hàng"><span>Hội nghị khách hàng</span></label><label class="chip"><input type="radio" name="q-type" value="Cả hai"><span>Cả hai</span></label></div></div>
+          <div class="qr"><p class="ql" id="q-scale-l">Quy mô cán bộ nhân viên, khách mời</p><div class="chips" role="radiogroup" aria-labelledby="q-scale-l"><label class="chip"><input type="radio" name="q-scale" value="Dưới 50 người"><span>Dưới 50 người</span></label><label class="chip"><input type="radio" name="q-scale" value="50 – 100"><span>50 – 100</span></label><label class="chip"><input type="radio" name="q-scale" value="100 – 300"><span>100 – 300</span></label><label class="chip"><input type="radio" name="q-scale" value="300 – 500"><span>300 – 500</span></label><label class="chip"><input type="radio" name="q-scale" value="Trên 500"><span>Trên 500</span></label></div></div>
+          <div class="qr"><p class="ql" id="q-place-l">Địa điểm tổ chức</p><div class="chips" role="radiogroup" aria-labelledby="q-place-l"><label class="chip"><input type="radio" name="q-place" value="Hà Nội"><span>Hà Nội</span></label><label class="chip"><input type="radio" name="q-place" value="TP. Hồ Chí Minh"><span>TP. Hồ Chí Minh</span></label><label class="chip"><input type="radio" name="q-place" value="Đà Nẵng"><span>Đà Nẵng</span></label><label class="chip"><input type="radio" name="q-place" value="Tỉnh, thành khác"><span>Tỉnh, thành khác</span></label></div></div>
+          <div class="qr"><div class="qfd"><label for="q-venue">Tên nhà hàng, khách sạn (nếu đã có)</label><input id="q-venue" name="q-venue" type="text" placeholder="Ví dụ: Trung tâm hội nghị..."></div></div>
+          <div class="qr"><p class="ql" id="q-when-l">Thời điểm tổ chức</p><div class="chips" role="radiogroup" aria-labelledby="q-when-l"><label class="chip"><input type="radio" name="q-when" value="Trong 2 tuần tới"><span>Trong 2 tuần tới</span></label><label class="chip"><input type="radio" name="q-when" value="Tháng 12"><span>Tháng 12</span></label><label class="chip"><input type="radio" name="q-when" value="Tháng 1"><span>Tháng 1</span></label><label class="chip"><input type="radio" name="q-when" value="Sau Tết"><span>Sau Tết</span></label><label class="chip"><input type="radio" name="q-when" value="Chưa chốt"><span>Chưa chốt</span></label></div></div>
+          <div class="qr"><div class="qfd"><label for="q-date">Ngày dự kiến (nếu có)</label><input id="q-date" name="q-date" type="text" placeholder="Ví dụ: 25/12"></div></div>
+        </fieldset>
+        <fieldset class="qs"><legend><i>3</i>Thông tin liên hệ</legend>
+          <div class="qin"><div class="qfd"><label for="q-name">Họ tên <em>*</em></label><input id="q-name" name="q-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name" required></div><div class="qfd"><label for="q-phone">Số điện thoại, Zalo <em>*</em></label><input id="q-phone" name="q-phone" type="text" placeholder="09xx xxx xxx" inputmode="tel" autocomplete="tel" required></div></div>
+          <div class="qin"><div class="qfd"><label for="q-company">Tên công ty</label><input id="q-company" name="q-company" type="text" placeholder="Công ty..." autocomplete="organization"></div><div class="qfd"><label for="q-note">Ghi chú thêm (không bắt buộc)</label><textarea id="q-note" name="q-note" rows="2"></textarea></div></div>
+        </fieldset>
+      </div>
+      <div class="qd-ft">
+        <p class="qd-err" id="qd-err" role="alert" hidden>Vui lòng nhập họ tên và số điện thoại để NEXA liên hệ.</p>
+        <span class="qd-n" id="qd-n" aria-live="polite">Chưa chọn hạng mục nào</span>
+        <button class="btn" type="submit">Gửi yêu cầu dự toán <span class="ar"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></button>
+      </div>
+    </form>
+    <div class="qd-done" id="qd-done" hidden><span class="qd-ok" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><h3 tabindex="-1">Đã nhận yêu cầu dự toán</h3><p>NEXA sẽ liên hệ qua số điện thoại bạn để trao đổi và gửi dự toán chi phí phù hợp.</p><button class="btn qd-close" type="button" data-q-close>Đóng</button></div>
+  </div>
 </div>
 
 <!-- ============ CLIENTS · I: logo strip ============ -->
@@ -1219,7 +1437,7 @@ function closeAll(){closeMega();closeLang();closeMenu();closePal()}
 /* search: sections of this page + main-site services + solutions */
 const MAIN='../nexa-solution/',HERE='Trên trang này';
 const IDX=[
- ['Dịch vụ media',HERE,'#dich-vu','Dịch vụ sản xuất media tại NEXA'],['Video sự kiện',HERE,'#dich-vu','Quay trọn lễ khai mạc, hội thảo, triển lãm'],['Video doanh nghiệp',HERE,'#dich-vu','Phim giới thiệu công ty, nhà xưởng, đội ngũ'],['Video marketing',HERE,'#dich-vu','Video quay studio có MC và đồ họa 3D'],['Hình ảnh sự kiện',HERE,'#dich-vu','Bộ ảnh sự kiện được chỉnh sửa'],['Ảnh sản phẩm',HERE,'#dich-vu','Ảnh sản phẩm chụp studio hoặc ngoại cảnh'],['Điểm mạnh',HERE,'#diem-manh','Vì sao doanh nghiệp chọn NEXA cho media'],['Triển khai',HERE,'#trien-khai','Triển khai thần tốc, bàn giao file ngay tại chỗ'],['Cam kết',HERE,'#cam-ket','Media đi cùng chiến lược marketing, bàn giao đúng hạn'],['Quy trình',HERE,'#quy-trinh','Bốn bước từ brief đến bàn giao'],['Dự án',HERE,'#du-an','Một số sự kiện NEXA đã đồng hành'],['Hỏi đáp',HERE,'#faq'],['Nhận tư vấn',HERE,'#lien-he','Cho NEXA biết sự kiện hoặc doanh nghiệp của bạn'],
+ ['Dịch vụ media',HERE,'#dich-vu','Dịch vụ sản xuất media tại NEXA'],['Year End Party, hội nghị khách hàng',HERE,'#year-end','Setup media trọn gói, nhận dự toán chi phí'],['Video sự kiện',HERE,'#dich-vu','Quay trọn lễ khai mạc, hội thảo, triển lãm'],['Video doanh nghiệp',HERE,'#dich-vu','Phim giới thiệu công ty, nhà xưởng, đội ngũ'],['Video marketing',HERE,'#dich-vu','Video quay studio có MC và đồ họa 3D'],['Hình ảnh sự kiện',HERE,'#dich-vu','Bộ ảnh sự kiện được chỉnh sửa'],['Ảnh sản phẩm',HERE,'#dich-vu','Ảnh sản phẩm chụp studio hoặc ngoại cảnh'],['Điểm mạnh',HERE,'#diem-manh','Vì sao doanh nghiệp chọn NEXA cho media'],['Triển khai',HERE,'#trien-khai','Triển khai thần tốc, bàn giao file ngay tại chỗ'],['Cam kết',HERE,'#cam-ket','Media đi cùng chiến lược marketing, bàn giao đúng hạn'],['Quy trình',HERE,'#quy-trinh','Bốn bước từ brief đến bàn giao'],['Dự án',HERE,'#du-an','Một số sự kiện NEXA đã đồng hành'],['Hỏi đáp',HERE,'#faq'],['Nhận tư vấn',HERE,'#lien-he','Cho NEXA biết sự kiện hoặc doanh nghiệp của bạn'],
  ...$$('#m-dv .col').flatMap(c=>{const g=$('.mh b',c).textContent;return $$('.mi',c).filter(a=>a.getAttribute('href')!=='#top').map(a=>[$('b',a).textContent,g,a.getAttribute('href'),$('small',a).textContent])}),
  ['Sự kiện triển lãm','Giải pháp','../nexa-trien-lam/'],['Doanh nghiệp B2B','Giải pháp','../nexa-b2b/'],['Ngành nghề NEXA','Về NEXA',MAIN+'#ve-nexa'],['Quy trình NEXA','Trang chủ NEXA',MAIN+'#quy-trinh'],['Dự án tiêu biểu','Trang chủ NEXA',MAIN+'#du-an']];
 const pal=$('#pal'),pq=$('#pal-q'),pl=$('#pal-list');let sel=0,res=[];
@@ -1241,9 +1459,9 @@ const dsEnd=()=>ds.classList.toggle('end',ds.scrollLeft+ds.clientWidth>=ds.scrol
 ds.addEventListener('scroll',dsEnd,{passive:true});
 const setDock=k=>{dl.forEach(a=>a.classList.toggle('on',+a.dataset.k===k));const a=dl.find(x=>+x.dataset.k===k);if(a){pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';pill.style.opacity=1;
     if(ds.scrollWidth>ds.clientWidth)ds.scrollTo({left:a.offsetLeft-(ds.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})}else pill.style.opacity=0};
-const dmap={'dich-vu':0,'diem-manh':1,'trien-khai':2,'cam-ket':3,'quy-trinh':4,'du-an':5,'khach-hang':5,'faq':6};
+const dmap={'dich-vu':0,'year-end':7,'diem-manh':1,'trien-khai':2,'cam-ket':3,'quy-trinh':4,'du-an':5,'khach-hang':5,'faq':6};
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=dmap[e.target.id];setDock(k==null?-1:k)}}),{rootMargin:'-50% 0px -50% 0px'});
-['top','dich-vu','diem-manh','trien-khai','cam-ket','quy-trinh','du-an','khach-hang','faq','lien-he'].forEach(id=>{const el=$('#'+id);el&&dio.observe(el)});
+['top','dich-vu','year-end','diem-manh','trien-khai','cam-ket','quy-trinh','du-an','khach-hang','faq','lien-he'].forEach(id=>{const el=$('#'+id);el&&dio.observe(el)});
 const heroEl=$('#top'),ctEl=$('#lien-he');
 const dockCheck=()=>{const y=scrollY,end=ctEl.getBoundingClientRect().top+y-innerHeight*.55;dock.classList.toggle('show',y>heroEl.offsetHeight*.72&&y<end)};
 addEventListener('scroll',dockCheck,{passive:true});addEventListener('resize',()=>{dockCheck();const a=$('a.on',dock);a&&setDock(+a.dataset.k)});
@@ -1357,6 +1575,31 @@ bak.addEventListener('keydown',e=>{const k={ArrowLeft:-5,ArrowDown:-5,ArrowRight
 setB(50);
 function baIntro(){if(baDone||baTouched||!FX)return;baDone=true;const o={v:50};gsap.timeline({delay:.7}).to(o,{v:82,duration:.8,ease:'power2.inOut',onUpdate:()=>{if(!baTouched)setB(o.v)}}).to(o,{v:24,duration:1.1,ease:'power2.inOut',onUpdate:()=>{if(!baTouched)setB(o.v)}}).to(o,{v:50,duration:.8,ease:'power2.out',onUpdate:()=>{if(!baTouched)setB(o.v)}})}
 
+/* ---------- C2 · Year End: the estimate dialog (tick the items, program details, contact) ---------- */
+const qd=$('#qd'),qf=$('#qd-f'),qn=$('#qd-n'),qErr=$('#qd-err'),qDone=$('#qd-done');let qRet=null;
+const qCount=()=>{const n=$$('#qd-f input[name="hm"]:checked').length,t=n?'Đã chọn '+n+' hạng mục':'Chưa chọn hạng mục nào';
+  qn.textContent=t;qn.classList.toggle('has',n>0);
+  $$('.qk',qf).forEach(l=>l.classList.toggle('on',$('input',l).checked))};
+qf.addEventListener('change',e=>{if(e.target.name==='hm')qCount();const fd=e.target.closest('.qfd');if(fd&&e.target.value.trim())fd.classList.remove('err')});
+qf.addEventListener('input',e=>{const fd=e.target.closest('.qfd');if(fd&&e.target.value.trim()){fd.classList.remove('err');if(!$$('.qfd.err',qf).length)qErr.hidden=true}});
+const qOpen=from=>{qRet=from||d.activeElement;if(!qDone.hidden){qf.reset();qCount()}qf.hidden=false;qDone.hidden=true;qErr.hidden=true;$$('.qfd.err',qf).forEach(x=>x.classList.remove('err'));
+  $('.qd-b',qf).scrollTop=0;qd.classList.add('open');qd.setAttribute('aria-hidden','false');de.classList.add('lbx-on');lenis&&lenis.stop();setTimeout(()=>$('.qd-x',qd).focus(),60)};
+const qClose=()=>{if(!qd.classList.contains('open'))return;qd.classList.remove('open');qd.setAttribute('aria-hidden','true');de.classList.remove('lbx-on');lenis&&lenis.start();qRet&&qRet.focus({preventScroll:true})};
+$$('[data-q-open]').forEach(b=>b.addEventListener('click',()=>qOpen(b)));
+$$('[data-q-close]',qd).forEach(b=>b.addEventListener('click',qClose));
+qd.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();qClose();return}
+  if(e.key!=='Tab')return;const f=$$('button,input,textarea,[tabindex="-1"]',qd).filter(x=>x.offsetParent!==null&&!x.disabled&&(x.type!=='radio'||x.checked||!$('input[name="'+x.name+'"]:checked',qd)));
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}});
+qf.addEventListener('submit',e=>{e.preventDefault();const req=[$('#q-name'),$('#q-phone')],bad=req.filter(i=>!i.value.trim());
+  req.forEach(i=>i.closest('.qfd').classList.toggle('err',!i.value.trim()));
+  if(bad.length){qErr.hidden=false;bad[0].focus();return}
+  qErr.hidden=true;qf.hidden=true;qDone.hidden=false;$('h3',qDone).focus()});
+qCount();
+/* one soft spotlight follows the pointer across the three acts and lights their borders */
+{const ph=$('#ye-ph'),acts=$$('.ye-act',ph);if(matchMedia('(hover:hover) and (pointer:fine)').matches){let raf=0,px=0,py=0;
+  ph.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;acts.forEach(a=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',Math.round(px-r.left)+'px');a.style.setProperty('--y',Math.round(py-r.top)+'px')})})});
+  ph.addEventListener('pointerleave',()=>acts.forEach(a=>{a.style.removeProperty('--x');a.style.removeProperty('--y')}))}}
+
 /* ---------- D · strengths: the focus box hunts, then snaps on the speaker and the photo turns sharp; the points follow (one trigger) ---------- */
 const vf=$('#vf'),vfi=$('img',vf),fbx=$('#fbx'),dmR=$('#dm-r');
 const VF_T={x:.556,y:.235};/* the speaker's face in p-speaker.webp */
@@ -1428,6 +1671,17 @@ mm.add({isD:'(min-width:900px)',isM:'(max-width:899px)'},ctx=>{
 
   /* A · hero: the monitor drifts up a little slower than the page */
   if(isD)gsap.to('#reel-w',{y:()=>-innerHeight*.07,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
+
+  /* C2 · Year End: the house lights come up and two follow-spots swing onto the stage; the cue line under each phase fills in turn */
+  const yeS=$('#ye-stage');
+  gsap.timeline({scrollTrigger:{trigger:yeS,start:isD?'top 85%':'top 92%',end:isD?'center 42%':'center 48%',scrub:.7}})
+    .fromTo($('img',yeS),{filter:'brightness(.2) saturate(.4)',scale:1.14},{filter:'brightness(1) saturate(1)',scale:1,ease:'none',duration:1},0)
+    .fromTo($('.beam.l',yeS),{rotation:-40,opacity:0},{rotation:9,opacity:.7,ease:'power1.inOut',duration:.85},0)
+    .fromTo($('.beam.r',yeS),{rotation:40,opacity:0},{rotation:-9,opacity:.7,ease:'power1.inOut',duration:.85},0)
+    .fromTo($('.haze',yeS),{opacity:0},{opacity:1,ease:'none',duration:.45},.55);
+  const yeActs=$$('#ye-ph .ye-act');
+  if(isD)ScrollTrigger.create({trigger:'#ye-ph',start:'top 74%',end:'top 34%',onUpdate:s=>yeActs.forEach((a,i)=>a.classList.toggle('lit',s.progress>=i/3+.04)),onRefresh:s=>yeActs.forEach((a,i)=>a.classList.toggle('lit',s.progress>=i/3+.04))});
+  else yeActs.forEach(a=>ScrollTrigger.create({trigger:a,start:'top 74%',onEnter:()=>{a.classList.add('lit');a.style.setProperty('--x','50%');a.style.setProperty('--y','0px')},onLeaveBack:()=>{a.classList.remove('lit');a.style.removeProperty('--x');a.style.removeProperty('--y')}}));
 
   /* E · deployment: letterbox bars open and the frame settles as you scroll; the points light in turn */
   const cine=$('#cine');
