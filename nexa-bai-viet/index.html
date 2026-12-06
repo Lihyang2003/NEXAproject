@@ -872,7 +872,7 @@ const MAIN='../nexa-solution/',HERE='Trên trang này';
 const IDX=[
  ['Bài viết: Marketing triển lãm, 4 nhóm việc',HERE,'#top'],['1. Chuẩn bị trước triển lãm 4 tuần',HERE,'#m1'],['2. Thu hút khách tham quan bằng media',HERE,'#m2'],['3. Hoạt động tại gian hàng',HERE,'#m3'],['4. Hậu triển lãm: khai thác dữ liệu',HERE,'#m4'],['Bài viết liên quan',HERE,'#bai-lien-quan'],['Tất cả bài viết','Blog','../nexa-tin-tuc/'],['Tác giả: Đội ngũ NEXA','Blog','../nexa-tac-gia/'],
  ...$$('#m-dv .col').flatMap(c=>{const g=$('.mh b',c).textContent;return $$('.mi',c).filter(a=>a.getAttribute('href')!=='#top').map(a=>[$('b',a).textContent,g,a.getAttribute('href'),$('small',a).textContent])}),
- ['Sự kiện triển lãm','Giải pháp','../nexa-trien-lam/'],['Doanh nghiệp B2B','Giải pháp','../nexa-b2b/'],['Ngành nghề NEXA','Về NEXA',MAIN+'#ve-nexa'],['Quy trình NEXA','Trang chủ NEXA',MAIN+'#quy-trinh'],['Dự án tiêu biểu','Trang chủ NEXA',MAIN+'#du-an']];
+ ['Sự kiện triển lãm','Giải pháp','../nexa-trien-lam/'],['Doanh nghiệp B2B','Giải pháp','../nexa-b2b/'],['Ngành nghề NEXA','Về NEXA',MAIN+'#ve-nexa'],['Quy trình NEXA','Trang chủ NEXA',MAIN+'#quy-trinh'],['Dự án tiêu biểu','Trang chủ NEXA',MAIN+'#du-an'],['Thiết kế nhận diện thương hiệu','NEXA Branding','../nexa-nhan-dien/','Logo, bộ nhận diện, gói Basic, Pro, Premium'],['Giới thiệu NEXA','Về NEXA','../nexa-gioi-thieu/','Đội ngũ, tầm nhìn, sứ mệnh'],['Liên hệ NEXA','Liên hệ','../nexa-lien-he/','Điện thoại, email, Zalo, văn phòng']];
 const pal=$('#pal'),pq=$('#pal-q'),pl=$('#pal-list');let sel=0,res=[];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
