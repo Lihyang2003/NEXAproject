@@ -489,6 +489,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:900px){.add-h{display:none!important}}
 .add-h{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--mut)}
 .add-h .ic{width:18px;height:18px}
+.add-pr{margin-top:34px;height:3px;border-radius:3px;background:rgba(6,22,80,.1);overflow:hidden}
+.add-pr i{display:block;height:100%;border-radius:inherit;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:899px){.add-pr{display:none}}
 
 /* ================= PROCESS (I · a pen-tool path draws through six anchors; each step lights as the pen reaches it) ================= */
 .pen{position:relative;margin-top:70px}
@@ -1408,6 +1411,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <li class="ad"><span class="ad-n">11</span><b>In ấn và sản xuất</b><span>Kết nối xưởng in, báo giá theo từng đơn.</span></li>
       </ol>
     </div>
+    <div class="add-pr" aria-hidden="true"><i id="add-pr"></i></div>
     <p class="add-h" id="add-h"><svg class="ic"><use href="#i-hand"/></svg><span>Vuốt ngang để xem đủ 11 dịch vụ</span></p>
   </div>
 </section>
@@ -1806,9 +1810,11 @@ mm.add({isD:'(min-width:900px)',isM:'(max-width:899px)'},ctx=>{
     ScrollTrigger.create({trigger:'#pk-g',start:'top 78%',once:true,onEnter:()=>gsap.to(pks,{x:0,rotation:0,y:0,duration:1.25,ease:'expo.out',stagger:{each:.14,from:'center'},clearProps:'transform'})})}
   else pks.forEach(p=>gsap.from(p,{rotationX:-24,y:40,opacity:0,transformPerspective:900,transformOrigin:'50% 0',duration:1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 88%',once:true}}));
 
-  /* H · add-ons: the row slides sideways while the page scrolls down (desktop) */
-  if(isD){const add=$('#add'),addV=$('#add-v');
-    gsap.to(add,{x:()=>-Math.max(0,add.scrollWidth-addV.clientWidth),ease:'none',scrollTrigger:{trigger:addV,start:'top 88%',end:'bottom 12%',scrub:.6,invalidateOnRefresh:true}})}
+  /* H · add-ons: the section holds still while the row slides sideways, so every card passes in view (desktop) */
+  if(isD){const add=$('#add'),addV=$('#add-v'),sec=$('#bo-sung'),pr=$('#add-pr'),dist=()=>Math.max(0,add.scrollWidth-addV.clientWidth);
+    gsap.fromTo(add,{x:0},{x:()=>-dist(),ease:'none',immediateRender:false,scrollTrigger:{trigger:sec,pin:true,anticipatePin:1,scrub:.6,invalidateOnRefresh:true,
+      start:()=>sec.offsetHeight<innerHeight?'center center':'bottom bottom',end:()=>'+='+Math.round(dist()*1.15),
+      onUpdate:s=>{pr.style.transform='scaleX('+s.progress.toFixed(4)+')'}}})}
 
   /* I · process: the pen draws the path; each step lights as the pen reaches it */
   ScrollTrigger.create({trigger:pen,start:isD?'top 72%':'top 78%',end:isD?'bottom 62%':'bottom 70%',scrub:.5,onUpdate:s=>penSet(s.progress),onRefresh:s=>penSet(s.progress)});
