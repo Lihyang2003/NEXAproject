@@ -13,6 +13,10 @@ Nine static websites for NEXA Solution. Each one is plain HTML: no build step ne
 | `nexa-media/` | Video and photo production (event, corporate, marketing video; product photos) landing page | https://lihyang2003.github.io/NEXAproject/nexa-media/ |
 | `nexa-nhan-dien/` | Logo and brand identity design (Basic, Pro, Premium packages) landing page | https://lihyang2003.github.io/NEXAproject/nexa-nhan-dien/ |
 | `nexa-gioi-thieu/` | About NEXA: team, vision and mission, the NEXA symbol and slogan | https://lihyang2003.github.io/NEXAproject/nexa-gioi-thieu/ |
+| `nexa-tin-tuc/` | Blog list: category filter, featured posts, category rows, topics | https://lihyang2003.github.io/NEXAproject/nexa-tin-tuc/ |
+| `nexa-bai-viet/` | Blog article: contents with scroll spy, reading progress, share, related posts | https://lihyang2003.github.io/NEXAproject/nexa-bai-viet/ |
+| `nexa-tac-gia/` | Author page: profile, posts with filter and pagination, other authors | https://lihyang2003.github.io/NEXAproject/nexa-tac-gia/ |
+| `nexa-lien-he/` | Contact: channels, request form, live office hours, office map, FAQ | https://lihyang2003.github.io/NEXAproject/nexa-lien-he/ |
 
 The landing pages' header links point to `../nexa-solution/` (and to each other), so the sites link to each other inside this repo.
 
