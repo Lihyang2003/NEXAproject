@@ -288,8 +288,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .od>span{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
 .od>span>span{display:block;height:1em;line-height:1}
 .ov-g p{margin-top:14px;font-size:16px;line-height:1.55;color:var(--mut);max-width:240px}
-.fmt{display:flex;flex-wrap:wrap;gap:10px;height:clamp(56px,6vw,96px);align-items:center}
-.fmt span{display:grid;place-items:center;width:clamp(58px,5.4vw,80px);aspect-ratio:1/1.18;border-radius:8px 18px 8px 8px;background:var(--ink);color:#fff;font-size:clamp(14px,1.3vw,19px);font-weight:800;letter-spacing:.02em;position:relative}
+.fmt{display:flex;flex-wrap:nowrap;gap:clamp(6px,.7vw,10px);height:clamp(56px,6vw,96px);align-items:center}
+.fmt span{flex:none;display:grid;place-items:center;width:min(clamp(58px,5.4vw,80px),calc((100% - 2 * clamp(6px,.7vw,10px)) / 3));max-height:100%;aspect-ratio:1/1.18;border-radius:8px 18px 8px 8px;background:var(--ink);color:#fff;font-size:clamp(14px,1.3vw,19px);font-weight:800;letter-spacing:.02em;position:relative}
 .fmt span::after{content:"";position:absolute;right:0;top:0;width:30%;aspect-ratio:1;border-radius:0 8px 0 6px;background:linear-gradient(225deg,var(--paper) 50%,rgba(0,0,0,.18) 50%)}
 .fmt span:nth-child(2){background:#E5484D}.fmt span:nth-child(3){background:var(--or)}
 .fx .fmt span{opacity:0;transform:scale(1.6) rotate(-8deg)}
@@ -369,8 +369,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .rail small{font-size:13px}
 .rail a.on{background:var(--paper)}
 .rail a.on .ri{background:var(--ink);color:#fff}
-.grp-a{display:grid;gap:clamp(70px,9vw,120px)}
-.ga{scroll-margin-top:110px}
+.grp-a{display:grid;gap:clamp(28px,3vw,44px)}
+.ga{scroll-margin-top:110px;padding:clamp(28px,3vw,46px);border-radius:28px;background:linear-gradient(180deg,#F2F6FF,#E9F0FF);border:1px solid rgba(8,59,152,.08)}
 .ga-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:start}
 .ga-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
 .ga h3{margin-top:14px;font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
@@ -401,13 +401,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fx .crop:not(.in) .ft{opacity:0;transform:translateY(14px) scale(.9)}
 .crop.in .ft.f1{transition-delay:.9s}.crop.in .ft.f2{transition-delay:1.1s}
 .crop a{display:block}
-.ga-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);margin-top:34px;padding-top:30px;border-top:1px dashed rgba(6,22,80,.2)}
+.ga-b{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);margin-top:34px;padding:clamp(24px,2.4vw,34px);border-radius:20px;background:#fff;box-shadow:0 30px 60px -44px rgba(6,22,80,.45),0 0 0 1px rgba(8,59,152,.06)}
+.ga-b>div:first-child{position:relative;align-self:start;padding-left:20px}
+.ga-b>div:first-child::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--or),rgba(255,122,33,.15))}
 .ga-b p{margin-top:12px;font-size:15.5px;line-height:1.75;color:var(--mut)}
-.ga-b p b{color:var(--ink)}
+.ga-b p b{color:#083B98}
 .ga-b p a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tags li{padding:7px 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:600;color:var(--ink)}
-.ga-b .lk{margin-top:22px;color:var(--ink)}
+.tags li{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid rgba(8,59,152,.2);font-size:14px;font-weight:600;color:var(--ink);transition:opacity .5s,transform .6s var(--ease);transition-delay:calc(var(--k,0) * 45ms + 200ms)}
+.fx .ga-b:not(.in) .tags li{opacity:0;transform:translateY(10px)}
+.ga-b .lk{margin-top:24px;height:48px;padding:0 20px 0 22px;border-radius:999px;background:var(--or);color:#160A02;transition:background .3s,transform .35s var(--ease)}
+.ga-b .lk::after{display:none}
+.ga-b .lk:hover{background:#FF8A3D;transform:translateY(-2px)}
+.ga-b .lk:active{transform:translateY(0) scale(.98)}
 
 /* ================= PACKAGES (F · the three cards are dealt out from one stack; Pro carries a live border on hover) ================= */
 @property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -735,6 +741,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .ov-g li:nth-child(3)::before{left:0}
   .ov-g li+li::before{left:16px}
   .ov-g p{font-size:14.5px}
+  .fmt{height:56px}
+  .fmt span{width:min(46px,calc((100% - 12px) / 3));border-radius:6px 13px 6px 6px;font-size:12px}
   .mess{margin-top:36px;padding:26px 0 22px}
   .mts{grid-template-columns:repeat(5,minmax(132px,1fr));overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
   .mt{scroll-snap-align:center}
@@ -752,7 +760,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .eco-c .go{display:none}
   .eco-c b{font-size:18px}
   .grp{grid-template-columns:minmax(0,1fr);margin-top:36px}
-  .rail{position:sticky;top:76px;z-index:5;display:flex;gap:6px;padding:8px;margin:0 calc(var(--pad) * -1);overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .rail{position:sticky;top:76px;z-index:5;display:flex;gap:6px;padding:10px var(--pad);margin:0 calc(var(--pad) * -1);overflow-x:auto;scrollbar-width:none;scroll-padding:0 var(--pad);background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px -20px rgba(6,22,80,.45);transition:top .7s var(--ease)}
+  .hdr-off .rail{top:0;padding-top:calc(10px + env(safe-area-inset-top))}
   .rail::-webkit-scrollbar{display:none}
   .rail-p{display:none}
   .rail a{flex:none;padding:8px 14px;border-radius:999px;background:var(--paper)}
@@ -760,8 +769,11 @@ ul,ol{margin:0;padding:0;list-style:none}
   .rail b{font-size:14px}
   .rail a.on{background:var(--ink)}
   .rail a.on b{color:#fff}
-  .ga{scroll-margin-top:150px}
-  .grp-a{gap:72px}
+  .grp-a{gap:28px}
+  .ga{padding:22px 18px;border-radius:22px;scroll-margin-top:140px}
+  .ga-b{margin-top:26px;padding:20px 18px;border-radius:16px;gap:24px}
+  .ga-b>div:first-child{padding-left:16px}
+  .ga-b .lk{width:100%;justify-content:space-between}
   .crop{margin:6px 8px 0}
   .crop .ft{font-size:12.5px;padding:7px 12px 7px 8px}
   .crop .ft.f1{left:-6px}.crop .ft.f2{right:-4px}
@@ -1117,7 +1129,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><span class="ci"><img src="assets/nd-card-pen.webp" alt="Danh thiếp và bút mang logo thương hiệu" width="1200" height="900" loading="lazy"></span><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Brand Guideline</span><span class="ft f2"><svg class="ic"><use href="#i-gem"/></svg>3 đến 5 phương án logo</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Khảo sát</b> doanh nghiệp và đối thủ. <b>Định hướng</b> thiết kế qua moodboard. <b>Phát triển</b> logo, màu, font, họa tiết, phong cách hình ảnh. <b>Chuẩn hóa</b> thành Brand Guideline, kèm mockup ứng dụng.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Logo và thuyết minh</li><li>Màu sắc, font chữ</li><li>Họa tiết nhận diện</li><li>Quy chuẩn logo</li><li>Brand Guideline</li><li>Mockup ứng dụng</li></ul><a class="lk" href="#lien-he">Nhận tư vấn logo <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1136,7 +1148,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><span class="ci"><img src="assets/nd-office.webp" alt="Bộ ấn phẩm văn phòng đồng bộ" width="1200" height="903" loading="lazy"></span><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Bộ giấy tờ đồng bộ</span><span class="ft f2"><svg class="ic"><use href="#i-file"/></svg>Mẫu PowerPoint 5 layout</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Chốt</b> danh mục và quy cách ấn phẩm. <b>Thiết kế</b> theo ngôn ngữ nhận diện đã duyệt. <b>Bàn giao</b> file gốc và file in ấn cho nhà in.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Danh thiếp</li><li>Tiêu đề thư</li><li>Phong bì A4, A5</li><li>Kẹp tài liệu</li><li>Thẻ nhân viên</li><li>Chữ ký email</li><li>Mẫu báo giá</li><li>Mẫu hợp đồng</li><li>Mẫu PowerPoint</li><li>Giấy chứng nhận</li></ul><a class="lk" href="#lien-he">Nhận tư vấn ấn phẩm <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1155,7 +1167,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><span class="ci"><img src="assets/nd-hq.webp" alt="Trụ sở với biển hiệu và cờ nhận diện" width="1200" height="900" loading="lazy"></span><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Biển hiệu đại lý</span><span class="ft f2"><svg class="ic"><use href="#i-users"/></svg>Đồng phục đồng bộ</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Khảo sát</b> không gian và nhu cầu sử dụng. <b>Thiết kế</b> theo quy chuẩn logo và màu sắc. <b>Bàn giao</b> bản vẽ, file in và hướng dẫn sản xuất.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Biển hiệu công ty</li><li>Logo lễ tân</li><li>Biển phòng ban</li><li>Biển chỉ dẫn</li><li>Biển hiệu đại lý</li><li>Decal kính</li><li>Nhận diện xe</li><li>Áo polo, sơ mi</li><li>Áo khoác, mũ</li><li>Đồng phục bảo hộ</li></ul><a class="lk" href="#lien-he">Nhận tư vấn không gian <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1174,7 +1186,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><span class="ci"><img src="assets/nd-carton.webp" alt="Thùng carton in nhiều màu cho từng ngành hàng" width="1200" height="800" loading="lazy"></span><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Bao bì theo SKU</span><span class="ft f2"><svg class="ic"><use href="#i-box"/></svg>Quà tặng doanh nghiệp</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Chốt</b> loại bao bì và quy cách. <b>Thiết kế</b> dàn trang, dao khuôn theo yêu cầu nhà sản xuất. <b>Bàn giao</b> file in ấn sẵn sàng sản xuất. Bao bì nhiều SKU báo giá riêng.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Tem nhãn sản phẩm</li><li>Hộp đựng</li><li>Túi đựng</li><li>Thùng carton</li><li>Phiếu bảo hành</li><li>Tem niêm phong</li><li>Sổ tay, bút</li><li>Bình nước</li><li>Túi vải</li><li>Lịch để bàn</li><li>Hộp quà</li></ul><a class="lk" href="#lien-he">Nhận tư vấn bao bì <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1193,7 +1205,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><span class="ci"><img src="assets/nd-profile.webp" alt="Ấn phẩm báo cáo và hồ sơ năng lực" width="825" height="1100" loading="lazy" style="object-position:50% 30%"></span><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Hồ sơ năng lực 20 trang</span><span class="ft f2"><svg class="ic"><use href="#i-book"/></svg>Sale kit đồng bộ</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Thu thập</b> nội dung và số liệu. <b>Xây</b> bố cục và câu chuyện thương hiệu. <b>Thiết kế</b> ấn phẩm theo nhận diện. <b>Bàn giao</b> file in và bản điện tử gửi khách.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Hồ sơ năng lực</li><li>Brochure gấp 3</li><li>Catalogue</li><li>Tờ rơi</li><li>Standee</li><li>Backdrop sự kiện</li><li>Poster quảng cáo</li><li>Thư mời sự kiện</li><li>Wobbler</li><li>Tent card</li></ul><a class="lk" href="#lien-he">Nhận tư vấn hồ sơ năng lực <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1212,7 +1224,7 @@ ul,ol{margin:0;padding:0;list-style:none}
             </div>
             <figure class="crop"><a href="https://marbox.com.vn/" target="_blank" rel="noopener" class="ci" aria-label="Xem website marbox.com.vn (mở tab mới)"><img src="assets/nd-web.webp" alt="Trang chủ website Marbox, bao bì carton theo yêu cầu" width="1298" height="677" loading="lazy" style="object-position:0 0"></a><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="ft f1"><svg class="ic"><use href="#i-check"/></svg>Website thương hiệu</span><span class="ft f2"><svg class="ic"><use href="#i-img"/></svg>Mẫu Social Media</span></figure>
           </div>
-          <div class="ga-b">
+          <div class="ga-b" data-f>
             <div><h4>Như thế nào</h4><p><b>Thống nhất</b> danh mục kênh và mẫu cần dùng. <b>Thiết kế</b> theo ngôn ngữ nhận diện, từ giao diện website đến bài đăng. <b>Bàn giao</b> file chỉnh sửa để đội nội dung dùng lại nhanh. Xem ví dụ website: <a href="https://marbox.com.vn/" target="_blank" rel="noopener">marbox.com.vn</a>.</p></div>
             <div><h4>Ứng dụng tiêu biểu</h4><ul class="tags"><li>Website thương hiệu</li><li>Landing page</li><li>Avatar Social Media</li><li>Cover Facebook</li><li>Cover Zalo OA</li><li>Mẫu bài sản phẩm</li><li>Mẫu bài thương hiệu</li><li>Mẫu bài khuyến mại</li><li>Banner website</li><li>Thumbnail video</li><li>Ảnh tuyển dụng</li></ul><a class="lk" href="#lien-he">Nhận tư vấn thương hiệu số <svg class="ic"><use href="#i-arrow"/></svg></a></div>
           </div>
@@ -1710,6 +1722,7 @@ if(FX)once(eco,()=>{eco.classList.add('go');const tl=gsap.timeline({delay:.3,onC
       onComplete:()=>{ecoCs[i].classList.add('lit');gsap.to(o.dot,{opacity:0,duration:.4})}},i*.55)})},.3);
 
 /* ---------- E · groups: the rail marks the group being read and fills as you go; photos open out of their crop marks ---------- */
+$$('.ga-b .tags').forEach(t=>[...t.children].forEach((l,k)=>l.style.setProperty('--k',k)));
 const rail=$('#rail'),railA=$$('a',rail),gas=$$('.ga'),railF=$('#rail-f');
 const railOn=i=>{railA.forEach((a,j)=>{const on=j===i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
   const a=railA[i];if(a&&rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:a.offsetLeft-(rail.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})};
