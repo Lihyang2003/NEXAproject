@@ -274,13 +274,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ================= HERO (A · the project photos are dealt into a fanned hand; they lean toward the pointer and spread as the page scrolls) ================= */
 .da-hero{padding-bottom:clamp(40px,6vh,64px);background:radial-gradient(900px 620px at 82% 30%,rgba(56,182,255,.16),rgba(56,182,255,0) 64%),radial-gradient(700px 460px at 0% 0%,rgba(255,122,33,.1),rgba(255,122,33,0) 70%),var(--ink-2)}
-.da-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,4vw,70px);align-items:center}
+.da-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,4vw,70px);align-items:stretch}
+.da-hg>div:first-child{align-self:center}
 .da-hero .h1{max-width:640px}
 .da-hb{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
-.da-fan{position:relative;height:clamp(400px,50vh,480px)}
+.da-fan{position:relative;min-height:clamp(360px,44vh,460px)}
 .da-fw{position:absolute;inset:0;transform:rotate(calc(var(--lean,0) * 1deg));transform-origin:50% 120%;transition:transform 1s var(--ease)}
-.da-fan{--gap:clamp(58px,5.2vw,78px);--cw:clamp(168px,13.6vw,198px);--rot:6.5deg;--sp:1;--hs:1}
-.da-fc{--d:1;--ly:0px;position:absolute;left:50%;bottom:18px;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw) / -2);z-index:calc(10 - var(--ay));transform-origin:50% 140%;
+.da-fan{--cw:clamp(170px,min(14.8vw,31vh),232px);--gap:calc(var(--cw) * .3);--rot:5.5deg;--sp:1;--hs:1}
+.da-fc{--d:1;--ly:0px;position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:3/4;margin:calc(var(--cw) * -.71) 0 0 calc(var(--cw) / -2);z-index:calc(10 - var(--ay));transform-origin:50% 140%;
   transform:translateX(calc(var(--xi) * var(--gap) * var(--d) * var(--sp) * var(--hs))) translateY(calc(var(--ay) * 14px * var(--d) + (1 - var(--d)) * 70px + var(--ly))) rotate(calc(var(--xi) * var(--rot) * var(--d) * var(--sp) * var(--hs)));
   border-radius:18px;overflow:hidden;background:var(--ink-3);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 36px 60px -30px rgba(0,0,0,.85);color:#fff}
 .fx .da-fc{--d:0;opacity:0}
@@ -362,13 +363,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .da-pg button:active:not(:disabled){transform:scale(.95)}
 .da-pg button[aria-current="page"]{background:var(--ink);color:#fff;box-shadow:none}
 .da-pg button:disabled{opacity:.35;cursor:default}
-@media (min-width:900px) and (max-width:1180px){.da-fan{--cw:150px;--gap:50px;--rot:6deg;height:400px}}
+@media (min-width:900px) and (max-width:1180px){.da-fan{--cw:clamp(150px,min(15vw,30vh),168px);--rot:5.5deg}}
 @media (max-width:899px){
   .bh.da-hero{padding-bottom:40px}
   .da-hg{grid-template-columns:minmax(0,1fr);gap:20px}
   .da-hb .btn{width:100%;justify-content:space-between}
-  .da-fan{height:262px;--gap:40px;--cw:126px;--rot:5deg;margin:-6px calc(var(--pad) * -1) 0}
-  .da-fc{bottom:12px;border-radius:14px}
+  .da-fan{min-height:0;height:262px;--gap:40px;--cw:126px;--rot:5deg;margin:-6px calc(var(--pad) * -1) 0}
+  .da-fc{border-radius:14px}
   .da-fl{left:7px;top:7px;height:24px;padding:0 8px;gap:5px;font-size:11px}
   .da-fc.r .da-fl{right:7px}
   .da-fl::before{width:6px;height:6px}
